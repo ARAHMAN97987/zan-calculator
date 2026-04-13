@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>حاسبة المكافأة النقدية مقابل الملكية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',Tahoma,'Segoe UI',Arial,sans-serif;direction:rtl;background:#f5f5f5;color:#1a1a1a;min-height:100vh;padding:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:#e2e2e2;outline:none;width:100%}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#1a1a1a;cursor:pointer;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.2)}
+.w{max-width:720px;margin:0 auto}
+.hd{text-align:center;margin-bottom:20px;padding:16px 0}
+.hd h1{font-size:clamp(1.1rem,4vw,1.5rem);font-weight:800}
+.c{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:16px;margin-bottom:14px}
+.ct{font-size:15px;font-weight:700;display:block;margin-bottom:12px}
+.lb{font-size:13px;font-weight:600;color:#525252}
+.tor{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.tg{display:flex;border-radius:8px;overflow:hidden;border:1px solid #e5e5e5}
+.tb{padding:10px 16px;border:none;background:#fff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;color:#737373;min-height:44px}
+.tb.on{background:#1a1a1a;color:#fff}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.si{display:flex;flex-direction:column;gap:6px}
+.sh{display:flex;justify-content:space-between;align-items:center}
+.sv{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr}
+.sr{display:flex;justify-content:space-between;font-size:11px;color:#a3a3a3;direction:ltr}
+.nt{font-size:11px;color:#a3a3a3;font-style:italic}
+.tgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.ti{display:flex;flex-direction:column;gap:4px}
+.tl{font-size:12px;font-weight:600;color:#737373}
+.tin{padding:10px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;font-family:inherit;direction:ltr;text-align:left;min-height:44px;outline:none;width:100%}
+.tn{font-size:11px;color:#a3a3a3;text-align:center;margin-top:2px}
+.tc{font-size:10px;color:#0369a1;text-align:center;font-weight:600}
+.tt{margin-top:10px;padding:8px 12px;background:#f0f9ff;border-radius:8px;font-size:12px;color:#0369a1;text-align:center}
+.rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.vt{display:flex;border-radius:6px;overflow:hidden;border:1px solid #e5e5e5}
+.vb{padding:6px 14px;border:none;background:#fff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;color:#737373}
+.vb.on{background:#1a1a1a;color:#fff}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;border:1px solid #e5e5e5}
+table{width:100%;min-width:700px;border-collapse:collapse;font-size:13px}
+th{padding:8px 6px;font-weight:700;text-align:center;white-space:nowrap;background:#f5f5f5;border-bottom:2px solid #e5e5e5;font-size:11px;vertical-align:middle}
+.ts{font-size:10px;font-weight:400;color:#737373;display:block}
+td{padding:8px 6px;text-align:center;border-bottom:1px solid #f0f0f0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sk{position:sticky;right:0;z-index:2}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.cc{border-radius:10px;overflow:hidden;border:1px solid #e5e5e5}
+.ch{display:flex;align-items:center;gap:8px;padding:10px 14px}
+.ch.ca{background:#d97706}
+.ch.eq{background:#0369a1}
+.cd{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:#fff}
+.cn{font-size:13px;font-weight:700;color:#fff}
+.cb{padding:14px;display:flex;flex-direction:column;gap:10px}
+.cr{display:flex;flex-direction:column;gap:2px}
+.cl{font-size:11px;color:#737373;font-weight:600}
+.cx{font-size:12px;color:#525252}
+.cv{font-size:clamp(1rem,3vw,1.3rem);font-weight:800;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.cdi{height:1px;background:#f0f0f0}
+.cta{font-size:11px;padding:6px 10px;border-radius:6px;text-align:center;font-weight:600}
+.df{background:#f8fafc;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;border:1px solid #e2e8f0}
+.dr{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#525252}
+.ib{display:flex;align-items:flex-start;gap:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:14px;margin-top:12px}
+.ii{font-size:20px;line-height:1}
+.it{font-size:13px;color:#15803d;line-height:1.8}
+.rw{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+.rl{font-size:13px;color:#525252}
+.rv{font-size:14px;font-weight:700;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.dvd{height:1px;background:#f0f0f0;margin:4px 0}
+@media(max-width:600px){.cg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hd"><h1>حاسبة المكافأة النقدية مقابل الملكية</h1></div>
+
+<div class="c"><div class="tor"><span class="lb">حساب النسبة على أساس:</span><div class="tg" id="basisBtns"><button class="tb" onclick="chB('revenue')">الإيراد</button><button class="tb" onclick="chB('profit')">الأرباح</button><button class="tb on" onclick="chB('funds')">حجم الصناديق</button></div></div></div>
+
+<div class="c"><div class="sg" id="sliders">
+<div class="si"><div class="sh"><span class="lb">نسبة المدير من حجم الصندوق</span><span class="sv">1%</span></div><input type="range" min="0.5" max="10" step="0.5" value="1" onchange="chS('mr',this.value)" oninput="chS('mr',this.value)"><div class="sr"><span>10%</span><span>0.5%</span></div></div>
+<div class="si"><div class="sh"><span class="lb">متوسط نسبة أتعاب التطوير</span><span class="sv">10%</span></div><input type="range" min="1" max="20" step="1" value="10" onchange="chS('df',this.value)" oninput="chS('df',this.value)"><div class="sr"><span>20%</span><span>1%</span></div><span class="nt">نسبة إيراد الشركة من حجم الصندوق</span></div>
+<div class="si"><div class="sh"><span class="lb">هامش ربح الشركة</span><span class="sv">50%</span></div><input type="range" min="1" max="70" step="1" value="50" onchange="chS('pm',this.value)" oninput="chS('pm',this.value)"><div class="sr"><span>70%</span><span>1%</span></div></div>
+<div class="si"><div class="sh"><span class="lb">مضاعف تقييم الشركة</span><span class="sv">10x</span></div><input type="range" min="1" max="30" step="1" value="10" onchange="chS('vm',this.value)" oninput="chS('vm',this.value)"><div class="sr"><span>30x</span><span>1x</span></div></div>
+<div class="si"><div class="sh"><span class="lb">مضاعف قيمة الملكية</span><span class="sv">2x</span></div><input type="range" min="1" max="5" step="0.5" value="2" onchange="chS('em',this.value)" oninput="chS('em',this.value)"><div class="sr"><span>5x</span><span>1x</span></div><span class="nt">كم ضعف من إجمالي المكافآت تساوي حصة الملكية</span></div>
+</div></div>
+
+<div class="c">
+<span class="lb" id="tarLabel">حجم الصناديق الجديدة لكل سنة (مليون ريال)</span>
+<div class="tgr" id="targets">
+<div class="ti"><span class="tl">السنة 1</span><input type="text" class="tin" value="100" onchange="chT(0,this.value)" oninput="chT(0,this.value)"><span class="tn">100٫0 مليون ريال</span><span class="tc">تراكمي: 100٫0 مليون</span></div>
+<div class="ti"><span class="tl">السنة 2</span><input type="text" class="tin" value="200" onchange="chT(1,this.value)" oninput="chT(1,this.value)"><span class="tn">200٫0 مليون ريال | نمو 100%</span><span class="tc">تراكمي: 300٫0 مليون</span></div>
+<div class="ti"><span class="tl">السنة 3</span><input type="text" class="tin" value="350" onchange="chT(2,this.value)" oninput="chT(2,this.value)"><span class="tn">350٫0 مليون ريال | نمو 75%</span><span class="tc">تراكمي: 650٫0 مليون</span></div>
+<div class="ti"><span class="tl">السنة 4</span><input type="text" class="tin" value="550" onchange="chT(3,this.value)" oninput="chT(3,this.value)"><span class="tn">550٫0 مليون ريال | نمو 57%</span><span class="tc">تراكمي: 1٫2 مليار</span></div>
+<div class="ti"><span class="tl">السنة 5</span><input type="text" class="tin" value="800" onchange="chT(4,this.value)" oninput="chT(4,this.value)"><span class="tn">800٫0 مليون ريال | نمو 45%</span><span class="tc">تراكمي: 2٫0 مليار</span></div>
+</div>
+<div class="tt" id="tarTotal">إجمالي حجم الصناديق خلال 5 سنوات: <strong>2٫0 مليار ريال</strong></div>
+</div>
+
+<div class="c">
+<div class="rh"><span class="ct">النتائج السنوية</span><div class="vt" id="viewBtns"><button class="vb" onclick="chV('cards')">بطاقات</button><button class="vb on" onclick="chV('table')">جدول</button></div></div>
+<div id="results">
+<div class="tw"><table><thead><tr><th class="sk" rowspan="2">السنة</th><th rowspan="2">حجم الصندوق</th><th rowspan="2">أتعاب التطوير<br><span class="ts">الشركة</span></th><th rowspan="2">الربح<br><span class="ts">الشركة</span></th><th style="background:#fde68a" colspan="3">سيناريو المكافأة النقدية</th><th style="background:#bae6fd" colspan="2">سيناريو الملكية</th></tr><tr><th style="background:#fde68a">المكافأة<br><span class="ts">المدير</span></th><th style="background:#fde68a">صافي<br><span class="ts">الشركة</span></th><th style="background:#fde68a">تقييم<br><span class="ts">الشركة</span></th><th style="background:#bae6fd">صافي<br><span class="ts">الشركة</span></th><th style="background:#bae6fd">تقييم<br><span class="ts">الشركة</span></th></tr></thead><tbody>
+<tr><td class="sk" style="font-weight:700;background:#fff;border-left:2px solid #e5e5e5">1</td><td>100٫0 مليون</td><td>10٫0 مليون</td><td>5٫0 مليون</td><td style="background:#fef3c7">1٫0 مليون</td><td style="background:#fef3c7">4٫0 مليون</td><td style="background:#fef3c7">40٫0 مليون</td><td style="background:#e0f2fe">5٫0 مليون</td><td style="background:#e0f2fe">50٫0 مليون</td></tr>
+<tr><td class="sk" style="font-weight:700;background:#fff;border-left:2px solid #e5e5e5">2</td><td>200٫0 مليون</td><td>20٫0 مليون</td><td>10٫0 مليون</td><td style="background:#fef3c7">2٫0 مليون</td><td style="background:#fef3c7">8٫0 مليون</td><td style="background:#fef3c7">80٫0 مليون</td><td style="background:#e0f2fe">10٫0 مليون</td><td style="background:#e0f2fe">100٫0 مليون</td></tr>
+<tr><td class="sk" style="font-weight:700;background:#fff;border-left:2px solid #e5e5e5">3</td><td>350٫0 مليون</td><td>35٫0 مليون</td><td>17٫5 مليون</td><td style="background:#fef3c7">3٫5 مليون</td><td style="background:#fef3c7">14٫0 مليون</td><td style="background:#fef3c7">140٫0 مليون</td><td style="background:#e0f2fe">17٫5 مليون</td><td style="background:#e0f2fe">175٫0 مليون</td></tr>
+<tr><td class="sk" style="font-weight:700;background:#fff;border-left:2px solid #e5e5e5">4</td><td>550٫0 مليون</td><td>55٫0 مليون</td><td>27٫5 مليون</td><td style="background:#fef3c7">5٫5 مليون</td><td style="background:#fef3c7">22٫0 مليون</td><td style="background:#fef3c7">220٫0 مليون</td><td style="background:#e0f2fe">27٫5 مليون</td><td style="background:#e0f2fe">275٫0 مليون</td></tr>
+<tr><td class="sk" style="font-weight:700;background:#fff;border-left:2px solid #e5e5e5">5</td><td>800٫0 مليون</td><td>80٫0 مليون</td><td>40٫0 مليون</td><td style="background:#fef3c7">8٫0 مليون</td><td style="background:#fef3c7">32٫0 مليون</td><td style="background:#fef3c7">320٫0 مليون</td><td style="background:#e0f2fe">40٫0 مليون</td><td style="background:#e0f2fe">400٫0 مليون</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<div class="c">
+<span class="ct">مقارنة السيناريوهين</span>
+<div class="cg">
+<div class="cc"><div class="ch ca"><div class="cd"></div><span class="cn">سيناريو المكافأة النقدية</span></div><div class="cb"><div class="cr"><span class="cl">المكافأة</span><span class="cx" id="z1">1% من حجم الصناديق</span></div><div class="cr"><span class="cl">إجمالي المدفوعات (5 سنوات)</span><span class="cv" style="color:#92400e" id="z2">20٫0 مليون ريال</span></div><div class="cdi"></div><div class="cr"><span class="cl">تقييم الشركة (السنة 5)</span><span class="cv" id="z3">320٫0 مليون ريال</span></div><div class="cta" style="background:#fef3c7;color:#92400e">تخرج كمصروف سنوي وتخفض الأرباح والتقييم</div></div></div>
+<div class="cc"><div class="ch eq"><div class="cd"></div><span class="cn">سيناريو الملكية</span></div><div class="cb"><div class="cr"><span class="cl">حصة الملكية المعادلة</span><span class="cv" style="color:#0369a1" id="z4">10٫00%</span></div><div class="cr"><span class="cl">قيمة الحصة (السنة 5)</span><span class="cv" style="color:#0369a1" id="z5">40٫0 مليون ريال</span></div><div class="cdi"></div><div class="cr"><span class="cl">تقييم الشركة (السنة 5)</span><span class="cv" id="z6">400٫0 مليون ريال</span></div><div class="cta" style="background:#e0f2fe;color:#0369a1">حصة دائمة من الأرباح والتقييم</div></div></div>
+</div>
+<div class="df" id="z7">
+<div class="dr"><span>فرق التقييم لصالح سيناريو الملكية</span><strong style="color:#0c7a3a;direction:ltr">+80٫0 مليون ريال</strong></div>
+<div class="dr"><span>التقييم يرتفع من 320٫0 مليون إلى 400٫0 مليون</span><strong style="color:#0c7a3a;direction:ltr">+25%</strong></div>
+<div class="dr"><span>كاش محتفظ به داخل الشركة (5 سنوات)</span><strong style="color:#1a5fb4;direction:ltr">20٫0 مليون ريال</strong></div>
+<div class="dr"><span>حصة الملاك تنخفض من 100% إلى 90٫00%</span><strong style="color:#c4361c;direction:ltr">-10٫00%</strong></div>
+<div class="dr"><span>لكن قيمة حصتهم ترتفع من 320٫0 مليون إلى 360٫0 مليون ريال</span><strong style="color:#0c7a3a;direction:ltr">+40٫0 مليون ريال</strong></div>
+</div>
+<div class="ib"><span class="ii">💡</span><span class="it" id="z8">تحويل المكافأة إلى ملكية يرفع تقييم الشركة بمقدار <strong>80٫0 مليون ريال</strong> ويوفر <strong>20٫0 مليون ريال</strong> سيولة. المدير يحصل على حصة بقيمة <strong>40٫0 مليون ريال</strong> مقابل تخفيف <strong>10٫00%</strong>.</span></div>
+</div>
+
+</div>
+<script>
+var S={basis:"funds",mr:1,tg:[100000000,200000000,350000000,550000000,800000000],pm:50,df:10,vm:10,em:2,ut:false,vw:"table"};
+var TF=[100000000,200000000,350000000,550000000,800000000];
+var TR=[10000000,20000000,35000000,55000000,80000000];
+var TP=[5000000,10000000,17500000,27500000,40000000];
+var DF={revenue:{r:10,m:50,t:TR},profit:{r:20,m:50,t:TP},funds:{r:1,m:50,t:TF}};
+var BL={revenue:{n:"الإيراد",tl:"الإيراد",rl:"نسبة المدير من الإيراد"},profit:{n:"الأرباح",tl:"الأرباح",rl:"نسبة المدير من الأرباح"},funds:{n:"حجم الصناديق",tl:"حجم الصناديق",rl:"نسبة المدير من حجم الصندوق"}};
+function $(id){return document.getElementById(id)}
+function nf(n){var s=Math.round(Math.abs(n))+"",r="",c=0;for(var i=s.length-1;i>=0;i--){if(c>0&&c%3===0)r=","+r;r=s[i]+r;c++}return n<0?"-"+r:r}
+function fp(n){return(n*100).toFixed(2).replace(".","٫")+"%"}
+function fm(n){var a=Math.abs(n);if(a>=1e9)return(n/1e9).toFixed(1).replace(".","٫")+" مليار";if(a>=1e6)return(n/1e6).toFixed(1).replace(".","٫")+" مليون";if(a>=1e3)return nf(n);return""+Math.round(n)}
+function calc(){var r=S.mr/100,m=S.pm/100,d=S.df/100,yy=[],i,t,fs,rv,pb,b,n1,v1,n2,v2;for(i=0;i<5;i++){t=S.tg[i];if(S.basis==="revenue"){fs=0;rv=t;pb=rv*m;b=rv*r}else if(S.basis==="profit"){fs=0;pb=t;b=pb*r;rv=m>0?pb/m:0}else{fs=t;rv=fs*d;pb=rv*m;b=fs*r}n1=pb-b;v1=n1*S.vm;n2=pb;v2=n2*S.vm;yy.push({y:i+1,fs:fs,rv:rv,pb:pb,b:b,n1:n1,v1:v1,n2:n2,v2:v2})}var tb=0,tfs=0,trv=0,tpb=0,tn1=0,tn2=0;for(i=0;i<5;i++){tb+=yy[i].b;tfs+=yy[i].fs;trv+=yy[i].rv;tpb+=yy[i].pb;tn1+=yy[i].n1;tn2+=yy[i].n2}var y5=yy[4],te=tb*S.em,ep=y5.v2>0?te/y5.v2:0;return{yy:yy,tb:tb,vd:y5.v2-y5.v1,ca:tb,te:te,ep:ep,tot:{fs:tfs,rv:trv,pb:tpb,b:tb,n1:tn1,n2:tn2}}}
+function rw(l,v,c){return'<div class="rw"><span class="rl">'+l+'</span><span class="rv" style="color:'+(c||"#1a1a1a")+'">'+v+'</span></div>'}
+function dvd(){return'<div class="dvd"></div>'}
+function mkSl(id,lb,vl,mn,mx,st,sf,nt){var h='<div class="si"><div class="sh"><span class="lb">'+lb+'</span><span class="sv">'+vl+sf+'</span></div><input type="range" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+vl+'" onchange="chS(\''+id+'\',this.value)" oninput="chS(\''+id+'\',this.value)"><div class="sr"><span>'+mx+sf+'</span><span>'+mn+sf+'</span></div>';if(nt)h+='<span class="nt">'+nt+'</span>';return h+'</div>'}
+function chS(k,v){v=Number(v);if(k==="mr"){S.mr=v;S.ut=true}else if(k==="df")S.df=v;else if(k==="pm")S.pm=v;else if(k==="vm")S.vm=v;else if(k==="em")S.em=v;render()}
+function chT(i,val){var v=parseFloat(String(val).replace(",",".").replace(/[^\d.]/g,""))||0;S.tg[i]=v*1e6;render()}
+function chB(b){S.basis=b;var dd=DF[b];if(!S.ut)S.mr=dd.r;S.pm=dd.m;S.tg=dd.t.slice();render()}
+function chV(v){S.vw=v;render()}
+function render(){try{var d=calc(),f=S.basis==="funds",bl=BL[S.basis],rm=S.basis==="profit"?50:S.basis==="revenue"?30:10,pn=S.basis==="profit"?"لعرض الإيراد كمرجع":"";var bb=$("basisBtns").getElementsByTagName("button"),j,bnames={revenue:"الإيراد",profit:"الأرباح",funds:"حجم الصناديق"};for(j=0;j<bb.length;j++){bb[j].className=bb[j].textContent===bnames[S.basis]?"tb on":"tb"}var sl=mkSl("mr",bl.rl,S.mr,0.5,rm,0.5,"%","");if(f)sl+=mkSl("df","متوسط نسبة أتعاب التطوير",S.df,1,20,1,"%","نسبة إيراد الشركة من حجم الصندوق");sl+=mkSl("pm","هامش ربح الشركة",S.pm,1,70,1,"%",pn);sl+=mkSl("vm","مضاعف تقييم الشركة",S.vm,1,30,1,"x","");sl+=mkSl("em","مضاعف قيمة الملكية",S.em,1,5,0.5,"x","كم ضعف من إجمالي المكافآت تساوي حصة الملكية");$("sliders").innerHTML=sl;$("tarLabel").innerHTML=f?"حجم الصناديق الجديدة لكل سنة (مليون ريال)":"مستهدفات "+bl.tl+" لكل سنة (مليون ريال)";var tH="",i,t,g,cu,dv2;for(i=0;i<5;i++){t=S.tg[i];g=i>0&&S.tg[i-1]>0?Math.round(((t-S.tg[i-1])/S.tg[i-1])*100):null;cu=0;for(var x=0;x<=i;x++)cu+=S.tg[x];dv2=(t/1e6).toFixed(1).replace(/\.0$/,"").replace(".",",");tH+='<div class="ti"><span class="tl">السنة '+(i+1)+'</span><input type="text" class="tin" value="'+dv2+'" onchange="chT('+i+',this.value)" oninput="chT('+i+',this.value)"><span class="tn">'+fm(t)+' ريال'+(g!==null?' | نمو '+g+'%':'')+'</span>';if(f)tH+='<span class="tc">تراكمي: '+fm(cu)+'</span>';tH+='</div>'}$("targets").innerHTML=tH;var ttEl=$("tarTotal"),totF=0;for(i=0;i<5;i++)totF+=S.tg[i];if(f){ttEl.style.display="";ttEl.innerHTML='إجمالي حجم الصناديق خلال 5 سنوات: <strong>'+fm(totF)+' ريال</strong>'}else{ttEl.style.display="none"}var vbb=$("viewBtns").getElementsByTagName("button"),vnames={cards:"بطاقات",table:"جدول"};for(j=0;j<vbb.length;j++){vbb[j].className=vbb[j].textContent===vnames[S.vw]?"vb on":"vb"}var rH="",y;if(S.vw==="cards"){rH+='<div style="display:flex;flex-direction:column;gap:10px">';for(i=0;i<5;i++){y=d.yy[i];rH+='<div style="border:1px solid #e5e5e5;border-radius:10px;padding:14px;background:#fff"><div style="font-size:13px;font-weight:800;background:#1a1a1a;color:#fff;display:inline-block;padding:2px 12px;border-radius:6px;margin-bottom:10px">السنة '+y.y+'</div><div style="display:flex;flex-direction:column;gap:4px">';if(f)rH+=rw("حجم الصندوق",fm(y.fs));rH+=rw(f?"أتعاب التطوير":"الإيراد",fm(y.rv));rH+=rw("الربح قبل المكافأة",fm(y.pb));rH+=dvd();rH+='<div style="font-size:12px;font-weight:700;color:#737373;display:flex;align-items:center;gap:6px;margin-bottom:2px"><span style="width:8px;height:8px;border-radius:50%;background:#d97706;display:inline-block"></span>سيناريو المكافأة النقدية</div>';rH+=rw("المكافأة",fm(y.b),"#92400e");rH+=rw("صافي الربح",fm(y.n1),"#92400e");rH+=rw("التقييم",fm(y.v1),"#92400e");rH+=dvd();rH+='<div style="font-size:12px;font-weight:700;color:#737373;display:flex;align-items:center;gap:6px;margin-bottom:2px"><span style="width:8px;height:8px;border-radius:50%;background:#0284c7;display:inline-block"></span>سيناريو الملكية</div>';rH+=rw("صافي الربح",fm(y.n2),"#0369a1");rH+=rw("التقييم",fm(y.v2),"#0369a1");rH+='</div></div>'}rH+='<div style="border:2px solid #cbd5e1;border-radius:10px;padding:14px;background:#f8fafc"><div style="font-size:13px;font-weight:800;background:#1a1a1a;color:#fff;display:inline-block;padding:2px 12px;border-radius:6px;margin-bottom:10px">الإجمالي</div><div style="display:flex;flex-direction:column;gap:4px">';if(f)rH+=rw("حجم الصناديق",fm(d.tot.fs));rH+=rw("الإيراد (أتعاب التطوير)",fm(d.tot.rv));rH+=rw("الربح قبل المكافأة",fm(d.tot.pb));rH+=dvd();rH+=rw("إجمالي المكافآت (نقدي)",fm(d.tot.b),"#92400e");rH+=rw("صافي الربح (نقدي)",fm(d.tot.n1),"#92400e");rH+=dvd();rH+=rw("صافي الربح (ملكية)",fm(d.tot.n2),"#0369a1");rH+='</div></div></div>'}else{rH+='<div class="tw"><table><thead><tr><th class="sk" rowspan="2">السنة</th>';if(f)rH+='<th rowspan="2">حجم الصندوق</th>';rH+='<th rowspan="2">'+(f?"أتعاب التطوير":"الإيراد")+'<br><span class="ts">الشركة</span></th><th rowspan="2">الربح<br><span class="ts">الشركة</span></th><th style="background:#fde68a" colspan="3">سيناريو المكافأة النقدية</th><th style="background:#bae6fd" colspan="2">سيناريو الملكية</th></tr><tr><th style="background:#fde68a">المكافأة<br><span class="ts">المدير</span></th><th style="background:#fde68a">صافي<br><span class="ts">الشركة</span></th><th style="background:#fde68a">تقييم<br><span class="ts">الشركة</span></th><th style="background:#bae6fd">صافي<br><span class="ts">الشركة</span></th><th style="background:#bae6fd">تقييم<br><span class="ts">الشركة</span></th></tr></thead><tbody>';for(i=0;i<5;i++){y=d.yy[i];rH+='<tr><td class="sk" style="font-weight:700;background:#fff;border-left:2px solid #e5e5e5">'+y.y+'</td>';if(f)rH+='<td>'+fm(y.fs)+'</td>';rH+='<td>'+fm(y.rv)+'</td><td>'+fm(y.pb)+'</td><td style="background:#fef3c7">'+fm(y.b)+'</td><td style="background:#fef3c7">'+fm(y.n1)+'</td><td style="background:#fef3c7">'+fm(y.v1)+'</td><td style="background:#e0f2fe">'+fm(y.n2)+'</td><td style="background:#e0f2fe">'+fm(y.v2)+'</td></tr>'}rH+='</tbody></table></div>'}$("results").innerHTML=rH;$("z1").innerHTML=S.mr+"% من "+bl.n;$("z2").innerHTML=fm(d.ca)+" ريال";$("z3").innerHTML=fm(d.yy[4].v1)+" ريال";$("z4").innerHTML=fp(d.ep);$("z5").innerHTML=fm(d.te)+" ريال";$("z6").innerHTML=fm(d.yy[4].v2)+" ريال";var op=1-d.ep,ovc=d.yy[4].v1,ove=d.yy[4].v2*op,dbH='';dbH+='<div class="dr"><span>فرق التقييم لصالح سيناريو الملكية</span><strong style="color:#0c7a3a;direction:ltr">+'+fm(d.vd)+' ريال</strong></div>';dbH+='<div class="dr"><span>التقييم يرتفع من '+fm(d.yy[4].v1)+' إلى '+fm(d.yy[4].v2)+'</span><strong style="color:#0c7a3a;direction:ltr">+'+(d.yy[4].v1>0?Math.round((d.vd/d.yy[4].v1)*100):0)+'%</strong></div>';dbH+='<div class="dr"><span>كاش محتفظ به داخل الشركة (5 سنوات)</span><strong style="color:#1a5fb4;direction:ltr">'+fm(d.ca)+' ريال</strong></div>';dbH+='<div class="dr"><span>حصة الملاك تنخفض من 100% إلى '+fp(op)+'</span><strong style="color:#c4361c;direction:ltr">-'+fp(d.ep)+'</strong></div>';dbH+='<div class="dr"><span>لكن قيمة حصتهم ترتفع من '+fm(ovc)+' إلى '+fm(ove)+' ريال</span><strong style="color:#0c7a3a;direction:ltr">+'+fm(ove-ovc)+' ريال</strong></div>';$("z7").innerHTML=dbH;$("z8").innerHTML='تحويل المكافأة إلى ملكية يرفع تقييم الشركة بمقدار <strong>'+fm(d.vd)+' ريال</strong> ويوفر <strong>'+fm(d.ca)+' ريال</strong> سيولة. المدير يحصل على حصة بقيمة <strong>'+fm(d.te)+' ريال</strong> مقابل تخفيف <strong>'+fp(d.ep)+'</strong>.'}catch(e){}}
+</script>
+</body>
+</html>
